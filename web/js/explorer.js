@@ -33,7 +33,7 @@ export class Explorer {
     const all = cityMetrics(this.cities);
     const cover = (mt) => this.cities.filter((c) => isNum(mt.get(c))).length;
     this.metrics = all.filter((mt) => cover(mt) >= MIN_COVER);
-    this.sparse = all.filter((mt) => cover(mt) < MIN_COVER).map((mt) => `${mt.label}（${cover(mt)} 个单元）`);
+    this.sparse = all.filter((mt) => cover(mt) < MIN_COVER).map((mt) => `${mt.label}(${cover(mt)}개 단위)`);
     for (const mt of this.metrics) mt.n = cover(mt);
     this.state = { rank: 'stats.gdp_yi', prov: '', x: 'stats.population_wan', y: 'stats.gdp_per_capita_yuan', logX: true, logY: false, sel: null };
     if (!this.metrics.find((m) => m.key === this.state.rank)) this.state.rank = this.metrics[0]?.key;
@@ -51,17 +51,17 @@ export class Explorer {
         opts.map(([v, t]) => el('option', { value: v, text: t, selected: v === val })));
       return sel;
     };
-    const metOpts = this.metrics.map((m) => [m.key, m.unit ? `${m.label}（${m.unit}）` : m.label]);
-    const provOpts = [['', '全部省级单元'], ...this.m.provinces.filter((p) => p.adcode !== '710000').map((p) => [p.adcode, p.name])];
+    const metOpts = this.metrics.map((m) => [m.key, m.unit ? `${m.label}(${m.unit})` : m.label]);
+    const provOpts = [['', '전체 성급 단위'], ...this.m.provinces.filter((p) => p.adcode !== '710000').map((p) => [p.adcode, p.name])];
 
     // ------- 排行
     this.tableWrap = el('div', { class: 'table-wrap' });
     body.append(
       el('section', { class: 'exp-block' }, [
-        el('h3', { text: '地级单元排行（含直辖市、港澳）' }),
+        el('h3', { text: '지급 단위 순위(직할시, 홍콩·마카오 포함)' }),
         el('div', { class: 'exp-ctl' }, [
-          el('label', {}, ['指标', select(s.rank, (v) => { s.rank = v; this.renderTable(); }, metOpts)]),
-          el('label', {}, ['范围', select(s.prov, (v) => { s.prov = v; this.renderTable(); }, provOpts)]),
+          el('label', {}, ['지표', select(s.rank, (v) => { s.rank = v; this.renderTable(); }, metOpts)]),
+          el('label', {}, ['범위', select(s.prov, (v) => { s.prov = v; this.renderTable(); }, provOpts)]),
         ]),
         this.tableWrap,
       ]),
@@ -70,23 +70,23 @@ export class Explorer {
     this.scatterWrap = el('div', { class: 'scatter-wrap' });
     this.scatterTip = el('div', { class: 'scatter-tip', hidden: true });
     const logBox = (axis) => el('label', { class: 'chk' }, [
-      el('input', { type: 'checkbox', checked: s[`log${axis}`], onchange: (e) => { s[`log${axis}`] = e.target.checked; this.renderScatter(); } }), '对数',
+      el('input', { type: 'checkbox', checked: s[`log${axis}`], onchange: (e) => { s[`log${axis}`] = e.target.checked; this.renderScatter(); } }), '로그',
     ]);
     body.append(
       el('section', { class: 'exp-block' }, [
-        el('h3', { text: '双指标散点' }),
+        el('h3', { text: '2지표 산점도' }),
         el('div', { class: 'exp-ctl' }, [
-          el('label', {}, ['横轴', select(s.x, (v) => { s.x = v; this.renderScatter(); }, metOpts)]), logBox('X'),
+          el('label', {}, ['가로축', select(s.x, (v) => { s.x = v; this.renderScatter(); }, metOpts)]), logBox('X'),
         ]),
         el('div', { class: 'exp-ctl' }, [
-          el('label', {}, ['纵轴', select(s.y, (v) => { s.y = v; this.renderScatter(); }, metOpts)]), logBox('Y'),
+          el('label', {}, ['세로축', select(s.y, (v) => { s.y = v; this.renderScatter(); }, metOpts)]), logBox('Y'),
         ]),
         el('div', { class: 'scatter-host' }, [this.scatterWrap, this.scatterTip]),
         el('ul', { class: 'scatter-legend' }, [
-          el('li', {}, [el('i', { class: 'dot' }), '每个点是一个地级单元（两个指标都有数据的才画）']),
-          el('li', {}, [el('i', { class: 'dot on' }), '当前选中的单元']),
+          el('li', {}, [el('i', { class: 'dot' }), '점 하나가 지급 단위 하나입니다(두 지표 모두 자료가 있는 경우만 표시)']),
+          el('li', {}, [el('i', { class: 'dot on' }), '현재 선택한 단위']),
         ]),
-        el('p', { class: 'hint', text: '悬停看两项读数；点表格行或散点，地图会飞到该城市并高亮，再点一次城市图标看详情。' }),
+        el('p', { class: 'hint', text: '마우스를 올리면 두 지표 값이 보입니다. 표의 행이나 점을 누르면 지도가 해당 도시로 이동해 강조하고, 도시 아이콘을 한 번 더 누르면 상세가 열립니다.' }),
       ]),
     );
     this.renderTable();
@@ -132,18 +132,18 @@ export class Explorer {
       tbody.append(tr);
     });
     const table = el('table', { class: 'rank' }, [
-      el('thead', {}, el('tr', {}, [el('th', { text: '#' }), el('th', { text: '地区' }), el('th', { text: '所在省级单元' }), el('th', { class: 'num', text: met.unit ? `${met.label}（${met.unit}）` : met.label, title: met.unit ? `${met.label}（${met.unit}）` : met.label })])),
+      el('thead', {}, el('tr', {}, [el('th', { text: '#' }), el('th', { text: '지역' }), el('th', { text: '소속 성급 단위' }), el('th', { class: 'num', text: met.unit ? `${met.label} (${met.unit})` : met.label, title: met.unit ? `${met.label} (${met.unit})` : met.label })])),
       tbody,
     ]);
     const nEst = ok.filter((c) => met.est(c)).length;
     const notes = [];
-    notes.unshift(`全国 ${met.n} 个单元发布了该指标`);
-    if (miss) notes.push(`所选范围内另有 ${miss} 个单元缺该指标（显示“缺”的不列入）`);
-    if (nEst) notes.push(`带 ≈ 的 ${nEst} 个是由公报其他数字推算的`);
-    notes.push('直辖市与港澳特区按一个单元计；台湾省为全省合计，不参与城市排行');
-    if (this.sparse.length) notes.push(`${this.sparse.join('、')} 发布单元太少，不做城市排行，可看省级视角`);
-    const empty = ok.length ? null : el('p', { class: 'empty', text: `所选范围内没有单元发布“${met.label}”。换一个指标或把范围改回全部省级单元。` });
-    this.tableWrap.replaceChildren(empty || table, el('p', { class: 'hint', text: notes.join('；') + '。' }));
+    notes.unshift(`전국 ${met.n}개 단위가 이 지표를 발표했습니다`);
+    if (miss) notes.push(`선택한 범위에는 이 지표가 없는 단위가 ${miss}개 더 있습니다('결측'으로 표시된 것은 목록에서 제외)`);
+    if (nEst) notes.push(`≈ 표시가 붙은 ${nEst}개는 공보의 다른 수치로 추산한 값입니다`);
+    notes.push('직할시와 홍콩·마카오 특별행정구는 한 단위로 계산하며, 타이완성은 성 전체 합계라 도시 순위에서 제외합니다');
+    if (this.sparse.length) notes.push(`${this.sparse.join(', ')}은(는) 발표한 단위가 너무 적어 도시 순위를 만들지 않으니 성급 시각으로 확인하세요`);
+    const empty = ok.length ? null : el('p', { class: 'empty', text: `선택한 범위에 "${met.label}"을(를) 발표한 단위가 없습니다. 다른 지표를 고르거나 범위를 전체 성급 단위로 되돌리세요.` });
+    this.tableWrap.replaceChildren(empty || table, el('p', { class: 'hint', text: notes.join('; ') + '.' }));
   }
 
   renderScatter() {
@@ -159,9 +159,9 @@ export class Explorer {
     const tickTxt = (v) => fmtCompact(v);
     const pts = this.cities.map((c) => ({ c, x: mx.get(c), y: my.get(c) }))
       .filter((p) => isNum(p.x) && isNum(p.y) && (!s.logX || p.x > 0) && (!s.logY || p.y > 0));
-    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', role: 'img', 'aria-label': `${mx.label}与${my.label}散点图` });
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', role: 'img', 'aria-label': `${mx.label}과(와) ${my.label} 산점도` });
     if (!pts.length) {
-      svg.append(svgEl('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle', class: 'ax-label', text: s.logX || s.logY ? '对数轴只能画大于 0 的值，没有两项都大于 0 的单元；取消“对数”再看' : '没有同时具备两个指标的城市' }));
+      svg.append(svgEl('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle', class: 'ax-label', text: s.logX || s.logY ? '로그 축은 0보다 큰 값만 그릴 수 있으며 두 지표가 모두 0보다 큰 단위가 없습니다. "로그"를 해제하고 다시 보세요' : '두 지표를 모두 가진 도시가 없습니다' }));
       host.replaceChildren(svg);
       return;
     }
@@ -193,8 +193,8 @@ export class Explorer {
       g.append(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: y, y2: y, class: 'grid' }));
       g.append(svgEl('text', { x: pad.l - 6, y: y + 4, 'text-anchor': 'end', class: 'tick', text: tickTxt(v) }));
     }
-    g.append(svgEl('text', { x: (pad.l + W - pad.r) / 2, y: H - 6, 'text-anchor': 'middle', class: 'ax-label', text: `${mx.label}${mx.unit ? `（${mx.unit}）` : ''}${s.logX ? '·对数' : ''}` }));
-    g.append(svgEl('text', { x: 12, y: (pad.t + H - pad.b) / 2, 'text-anchor': 'middle', class: 'ax-label', transform: `rotate(-90 12 ${(pad.t + H - pad.b) / 2})`, text: `${my.label}${my.unit ? `（${my.unit}）` : ''}${s.logY ? '·对数' : ''}` }));
+    g.append(svgEl('text', { x: (pad.l + W - pad.r) / 2, y: H - 6, 'text-anchor': 'middle', class: 'ax-label', text: `${mx.label}${mx.unit ? ` (${mx.unit})` : ''}${s.logX ? '· 로그' : ''}` }));
+    g.append(svgEl('text', { x: 12, y: (pad.t + H - pad.b) / 2, 'text-anchor': 'middle', class: 'ax-label', transform: `rotate(-90 12 ${(pad.t + H - pad.b) / 2})`, text: `${my.label}${my.unit ? ` (${my.unit})` : ''}${s.logY ? '· 로그' : ''}` }));
     svg.append(g);
     const dots = svgEl('g', { class: 'dots' });
     for (const p of pts) {
@@ -204,9 +204,9 @@ export class Explorer {
         const fv = (mt, v, c) => `${mt.est(c) ? '≈' : ''}${/_share$/.test(mt.key) ? fmtShare(v) : fmtValue(v, mt.unit)}`;
         this.scatterTip.replaceChildren(
           el('strong', { text: p.c.name }), el('span', { class: 'muted', text: ` · ${provCol(this.m, p.c)}` }),
-          el('div', { text: `${mx.label}：${fv(mx, p.x, p.c)}` }),
-          el('div', { text: `${my.label}：${fv(my, p.y, p.c)}` }),
-          ...((mx.est(p.c) || my.est(p.c)) ? [el('div', { class: 'muted', text: '≈ 为由公报其他数字推算' })] : []),
+          el('div', { text: `${mx.label}: ${fv(mx, p.x, p.c)}` }),
+          el('div', { text: `${my.label}: ${fv(my, p.y, p.c)}` }),
+          ...((mx.est(p.c) || my.est(p.c)) ? [el('div', { class: 'muted', text: '≈ 는 공보의 다른 수치로 추산한 값' })] : []),
         );
         const r = dot.getBoundingClientRect(), hr = host.parentElement.getBoundingClientRect();
         const tw = this.scatterTip.offsetWidth, th = this.scatterTip.offsetHeight;
@@ -230,7 +230,7 @@ export class Explorer {
 
 /** 所在省级单元一栏：直辖市、特区自身就是省级单元，不重复写名字 */
 function provCol(m, c) {
-  if (c.unit_type === 'sar_whole') return '特别行政区';
-  if (c.unit_type === 'municipality_whole') return '直辖市';
+  if (c.unit_type === 'sar_whole') return '특별행정구';
+  if (c.unit_type === 'municipality_whole') return '직할시';
   return m.provByCode.get(c.province_adcode)?.name || '';
 }

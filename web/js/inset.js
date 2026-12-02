@@ -79,7 +79,7 @@ export class NanhaiInset {
     ctx.font = `500 11px ${FONT}`;
     ctx.fillStyle = '#e9e2cf';
     ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
-    ctx.fillText(this.nh?.label || '南海诸岛', w - 6, h - 5);
+    ctx.fillText(this.nh?.label || '남중국해 제도', w - 6, h - 5);
   }
 }
 

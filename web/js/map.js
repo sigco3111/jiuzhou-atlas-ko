@@ -659,7 +659,7 @@ export class MapView {
         }
         const big = g.three_gorges || g.capacity_mw >= 6000;
         if (!big && z < 0.35) continue;
-        energyLabels.push({ text: g.three_gorges ? '三峡水电站' : g.label, sx, sy, color: FEATURE_META[g.kind].color, hot: g.three_gorges });
+        energyLabels.push({ text: g.three_gorges ? '싼샤 수력발전소' : g.label, sx, sy, color: FEATURE_META[g.kind].color, hot: g.three_gorges });
       }
     }
 
@@ -1024,26 +1024,21 @@ export class MapView {
 }
 
 // ==================================================================== 绘制小件
-export const SERIF = '"JZ Serif UI", "Source Han Serif SC", "Noto Serif SC", "Songti SC", serif';
-export const FONT = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif';
+export const SERIF = '"JZ Serif UI", "Source Han Serif SC", "Noto Serif KR", "Noto Serif SC", "Songti SC", serif';
+export const FONT = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif';
 
-const PREF_SHORT = { 博尔塔拉: '博州', 巴音郭楞: '巴州', 克孜勒苏: '克州' };
-/** 地图标签用简称：去掉“市”“地区”，自治州写作“××州”，自治县写地名。面板与搜索仍用全称。 */
+/** 지도 라벨용 약칭: 괄호 표기와 행정 단위 접미사를 떼고 첫 단어만 씁니다. 패널과 검색에는 전체 이름을 씁니다. */
 export function mapName(name) {
-  if (/自治州$/.test(name)) {
-    for (const [k, v] of Object.entries(PREF_SHORT)) if (name.startsWith(k)) return v;
-    for (const k of ['黔东南', '黔西南', '西双版纳']) if (name.startsWith(k)) return `${k}州`;
-    return `${name.slice(0, 2)}州`;
-  }
-  if (/自治县$/.test(name)) return name.slice(0, 2);
-  if (/特别行政区$/.test(name)) return name.replace(/特别行政区$/, '');
-  if (/地区$/.test(name) && name.length > 3) return name.replace(/地区$/, '');
-  if (/市$/.test(name) && name.length > 2) return name.replace(/市$/, '');
-  return name;
+  const base = name.replace(/\(.*\)$/, '');
+  if (/(자치주|자치현|특별행정구|지구)$/.test(base)) return base.split(' ')[0];
+  return base;
 }
 
 function shortProv(name) {
-  return name.replace(/(维吾尔|壮族|回族)?自治区$/, '').replace(/特别行政区$/, '').replace(/[省市]$/, '');
+  if (/^산시성\(/.test(name)) return name.replace(/성/, '');
+  const base = name.replace(/\(.*\)$/, '');
+  if (/(자치구|특별행정구)$/.test(base)) return base.split(' ')[0];
+  return base.replace(/성$/, '');
 }
 
 function linesToPath(src) {
@@ -1217,16 +1212,16 @@ function hash2(q, r) {
 }
 
 function fmtGdpShort(yi) {
-  if (!isNum(yi)) return '缺';
-  if (yi >= 10000) return `${(yi / 10000).toFixed(1)}万亿`; // 10 万亿以上也保留 1 位，否则广东 14.6 万亿会显示成 15 万亿
-  if (yi >= 100) return `${Math.round(yi)}亿`;
-  return `${+yi.toPrecision(2)}亿`;
+  if (!isNum(yi)) return '결측';
+  if (yi >= 10000) return `${(yi / 10000).toFixed(1)}조`; // 10 万亿以上也保留 1 位，否则广东 14.6 万亿会显示成 15 万亿
+  if (yi >= 100) return `${Math.round(yi)}억`;
+  return `${+yi.toPrecision(2)}억`;
 }
 function fmtPopShort(wan) {
-  if (!isNum(wan)) return '缺';
-  if (wan >= 10000) return `${(wan / 10000).toFixed(2)}亿人`;
-  if (wan >= 10) return `${Math.round(wan)}万人`;
-  return `${+wan.toPrecision(2)}万人`;
+  if (!isNum(wan)) return '결측';
+  if (wan >= 10000) return `${(wan / 10000).toFixed(2)}억 명`;
+  if (wan >= 10) return `${Math.round(wan)}만 명`;
+  return `${+wan.toPrecision(2)}만 명`;
 }
 
 // 近海缓冲格分两类：海岸一侧（真正的海）与陆地国界外侧（邻国陆地）。后者不画。

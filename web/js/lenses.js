@@ -14,7 +14,7 @@ import {
 import { buildLut, mix, quantile, isNum, niceTicks, fmtValue, fmtCompact, fmtShare, derivedFields } from './util.js';
 import { drawDistrict, drawBadge } from './glyphs.js';
 
-export const URBAN_NOTE = '城镇＝遥感建成区像元 ≥35% 的格子（GLAD 2020 土地覆盖）。遥感建成区含农村居民点和道路，范围大于官方“城区”统计口径。';
+export const URBAN_NOTE = '도시 = 위성 시가지 픽셀이 35% 이상인 격자(GLAD 2020 토지피복). 위성 시가지는 농촌 주거지와 도로를 포함하므로 공식 "도시 지역" 통계보다 범위가 넓습니다.';
 
 export const TERRAIN_COLOR = {
   plains: '#a7b37c', grassland: '#8eab69', hills: '#a3976b', mountains: '#87796a', plateau: '#ad9d7b',
@@ -67,15 +67,15 @@ function numericGetter(field, model) {
     return (i) => {
       const city = model.prefCity(i);
       const v = statOf(city?.stats, k);
-      if (v !== null) return { value: v, level: '地级', est: derivedFields(city).has(k) };
+      if (v !== null) return { value: v, level: '지급', est: derivedFields(city).has(k) };
       const prov = model.provOf(i);
       const pv = statOf(prov?.stats, k);
-      return { value: pv, level: pv !== null ? '省级' : null, fallback: pv !== null, est: pv !== null && derivedFields(prov).has(k) };
+      return { value: pv, level: pv !== null ? '성급' : null, fallback: pv !== null, est: pv !== null && derivedFields(prov).has(k) };
     };
   }
   if (field.startsWith('prov.')) {
     const k = field.slice(5);
-    return (i) => { const prov = model.provOf(i); const v = statOf(prov?.stats, k); return { value: v, level: '省级', est: v !== null && derivedFields(prov).has(k) }; };
+    return (i) => { const prov = model.provOf(i); const v = statOf(prov?.stats, k); return { value: v, level: '성급', est: v !== null && derivedFields(prov).has(k) }; };
   }
   return (i) => ({ value: isNum(cells[i][field]) ? cells[i][field] : null });
 }
@@ -103,12 +103,12 @@ export function buildLens(lens, model) {
     const items = Object.keys(labels).filter((k) => present.has(k)).map((k) => ({
       label: labels[k], color: (pal && pal[k]) || basePal[k], tip: k === 'urban' ? URBAN_NOTE : undefined,
     }));
-    if (present.has(null) || present.has(undefined)) items.push({ label: '缺', color: NODATA });
+    if (present.has(null) || present.has(undefined)) items.push({ label: '결측', color: NODATA });
     out.legend = { type: 'category', items };
-    if (present.has('urban')) out.legend.note = '城镇＝遥感建成区（GLAD 2020）≥35% 的格子，含农村居民点和道路，范围大于官方城区统计。';
+    if (present.has('urban')) out.legend.note = '도시 = 위성 시가지(GLAD 2020)가 35% 이상인 격자로 농촌 주거지와 도로를 포함하며, 공식 도시 지역 통계보다 범위가 넓습니다.';
     out.valueAt = (i) => {
       const v = cells[i][field];
-      return { text: (labels[v] || v || '缺') + (v === 'urban' ? '（遥感建成区，含农村居民点）' : '') };
+      return { text: (labels[v] || v || '결측') + (v === 'urban' ? ' (위성 시가지, 농촌 주거지 포함)' : '') };
     };
     return out;
   }
@@ -124,20 +124,20 @@ export function buildLens(lens, model) {
       const byType = new Map();
       for (const w of model.wonders) byType.set(w.type, (byType.get(w.type) || 0) + 1);
       out.legend = { type: 'category', items: [...byType].map(([t, k]) => ({ label: `${WONDER_TYPE_LABEL[t] || t} ${k}`, draw: (c, x, y) => drawBadge(c, t, x, y, 5.6, false, false) })),
-        note: `共 ${model.wonders.length} 处，形状区分类型；同一格有多处时只画优先级最高的一个，其余在奇观面板里。` };
+        note: `총 ${model.wonders.length}곳, 모양으로 유형을 구분합니다. 한 격자에 여러 곳이 있으면 우선순위가 가장 높은 하나만 그리고 나머지는 명소 패널에 있습니다.` };
     } else {
-      out.legend = { type: 'category', items: want.map((f) => ({ label: `${FEATURE_META[f]?.label || f} ${cnt(f)} 格`, color: FEATURE_META[f]?.color || '#ddd', glyph: f })) };
+      out.legend = { type: 'category', items: want.map((f) => ({ label: `${FEATURE_META[f]?.label || f} ${cnt(f)}격자`, color: FEATURE_META[f]?.color || '#ddd', glyph: f })) };
       if (want.includes('nuclear')) {
         const nk = model.energyMarks.filter((g) => g.kind === 'nuclear').reduce((a, g) => a + g.items.length, 0);
         const hy = model.energyMarks.filter((g) => g.kind === 'hydro_mega').reduce((a, g) => a + g.items.length, 0);
-        out.legend.note = `电站＝装机 ≥300MW（WRI 数据库，约 2019~2020 年口径；之后新建的和绝大部分风电、光伏未画，不等于全部电站）。核电 ${nk} 座运行（2025 年）、特大水电 ${hy} 座（现有装机 ≥5GW，按运营方官方数字）单独标出并写名字，三峡加框。同格既有核电又有其他电站时只画核电图标。`;
+        out.legend.note = `발전소 = 설비 ≥300MW(WRI 데이터베이스, 약 2019~2020년 기준. 이후 신설된 발전소와 대부분의 풍력·태양광은 그리지 않았으므로 전체 발전소가 아님). 가동 중인 원전 ${nk}기(2025년)와 초대형 수력 ${hy}기(현재 설비 ≥5GW, 운영사 공식 수치)는 따로 표시하고 이름을 적었으며 싼샤에는 테두리를 둘렀습니다. 한 격자에 원전과 다른 발전소가 함께 있으면 원전 아이콘만 그립니다.`;
       }
     }
     const wonderAt = new Map();
     for (const w of model.wonders) if (w.cellIdx >= 0) (wonderAt.get(w.cellIdx) || wonderAt.set(w.cellIdx, []).get(w.cellIdx)).push(w.name);
     out.valueAt = (i) => {
       const has = cells[i].features.filter((f) => out.featureSet.has(f));
-      return { text: has.length ? has.map((f) => (f === 'wonder' && wonderAt.has(i) ? wonderAt.get(i).join('、') : FEATURE_META[f]?.label || f)).join('、') : '无' };
+      return { text: has.length ? has.map((f) => (f === 'wonder' && wonderAt.has(i) ? wonderAt.get(i).join(', ') : FEATURE_META[f]?.label || f)).join(', ') : '없음' };
     };
     return out;
   }
@@ -176,16 +176,16 @@ export function buildLens(lens, model) {
       items: cats.map((k) => ({
         label: `${label(k)} ${nOf.get(k)}`, color: catColor.get(k),
         draw: isCluster ? undefined : (c, x, y) => drawDistrict(c, k, x, y, 6.5),
-      })).concat([{ label: isCluster ? '未纳入城市群' : '无官方名单依据', color: '#3b3f45' }]),
+      })).concat([{ label: isCluster ? '도시군 미포함' : '공식 명단 근거 없음', color: '#3b3f45' }]),
       note: isCluster
-        ? '按城市的第一个所属城市群上色，数字为城市个数；群名写在成员城市的平均位置。'
-        : '按城市的主特色上色，数字为城市个数；放大后城市周边的小六边形是该市全部特色条目，悬停看名字和依据。',
+        ? '도시가 처음 속한 도시군 색으로 칠하며 숫자는 도시 수입니다. 도시군 이름은 구성 도시의 평균 위치에 적습니다.'
+        : '도시의 주요 특색 색으로 칠하며 숫자는 도시 수입니다. 확대하면 도시 주변의 작은 육각형이 해당 도시의 모든 특색 항목이며, 마우스를 올리면 이름과 근거가 보입니다.',
     };
     out.valueAt = (i) => {
       const city = model.prefCity(i);
-      if (!city) return { text: '缺' };
-      if (isCluster) return { text: city.clusters?.length ? city.clusters.join('、') : '未纳入' };
-      return { text: city.specialty?.label || label(catOf(city)) || '缺' };
+      if (!city) return { text: '결측' };
+      if (isCluster) return { text: city.clusters?.length ? city.clusters.join(', ') : '미포함' };
+      return { text: city.specialty?.label || label(catOf(city)) || '결측' };
     };
     return out;
   }
@@ -253,9 +253,9 @@ export function buildLens(lens, model) {
     if (!r) return { text: '—' };
     const tags = [];
     if (r.level && isNum(r.value)) tags.push(r.level);
-    if (r.est && isNum(r.value)) tags.push(field.includes('.') ? '推算' : '含估算');
+    if (r.est && isNum(r.value)) tags.push(field.includes('.') ? '추산' : '추정 포함');
     const txt = /_share$/.test(field) ? fmtShare(r.value) : fmtValue(r.value, unit);
-    return { text: txt + (tags.length ? `（${tags.join('，')}）` : ''), value: r.value, est: !!r.est };
+    return { text: txt + (tags.length ? ` (${tags.join(', ')})` : ''), value: r.value, est: !!r.est };
   };
   return out;
 }

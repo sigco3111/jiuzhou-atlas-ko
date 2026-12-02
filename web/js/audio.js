@@ -71,8 +71,8 @@ export function startMusic() { unlocked = true; if (on) fadeTo(BGM_VOL); }
 function render() {
   document.querySelectorAll('.sound-toggle').forEach((b) => {
     b.setAttribute('aria-pressed', String(on));
-    b.setAttribute('aria-label', on ? '关闭音乐和音效' : '开启音乐和音效');
-    b.title = on ? '音乐音效：开（点击关闭）' : '音乐音效：关（点击开启）';
+    b.setAttribute('aria-label', on ? '음악과 효과음 끄기' : '음악과 효과음 켜기');
+    b.title = on ? '음악·효과음: 켜짐(눌러서 끄기)' : '음악·효과음: 꺼짐(눌러서 켜기)';
     b.classList.toggle('is-off', !on);
   });
 }

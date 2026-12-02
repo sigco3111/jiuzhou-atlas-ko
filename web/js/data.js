@@ -9,7 +9,7 @@ export async function loadData(base, onProgress) {
   const results = await Promise.all(FILES.map(async (name) => {
     try {
       const res = await fetch(`${base}${name}.json`, { cache: 'no-cache' });
-      if (!res.ok) throw new Error(`${name}.json 读取失败（HTTP ${res.status}）`);
+      if (!res.ok) throw new Error(`${name}.json 읽기 실패 (HTTP ${res.status})`);
       const json = await res.json();
       onProgress?.(++done, FILES.length, name);
       return json;
@@ -142,7 +142,7 @@ export function buildModel(raw) {
   }
   for (const g of model.energyMarks) {
     g.capacity_mw = g.items.reduce((a, e) => a + (isNum(e.capacity_mw) ? e.capacity_mw : 0), 0);
-    g.label = g.items.map((e) => e.name.replace(/(核电厂|核电站|水电站)$/, '')).join('、') + (g.kind === 'nuclear' ? ' 核电' : ' 水电');
+    g.label = g.items.map((e) => e.name.replace(/ (원자력발전소|수력발전소)$/, '')).join(', ') + (g.kind === 'nuclear' ? ' 원전' : ' 수력');
   }
   model.energyByCell = markByCell;
   model.energyMarks.sort((a, b) => b.three_gorges - a.three_gorges || b.capacity_mw - a.capacity_mw);

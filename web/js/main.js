@@ -25,9 +25,9 @@ async function start() {
   const loading = $('loading');
   let m;
   try {
-    m = await loadData(DATA_BASE, (k, n) => { loading.textContent = `正在载入数据… ${k}/${n}`; });
+    m = await loadData(DATA_BASE, (k, n) => { loading.textContent = `데이터를 불러오는 중… ${k}/${n}`; });
   } catch (err) {
-    loading.textContent = `数据载入失败：${err.message}。请确认用本地服务器打开（例如在 web 目录运行 python -m http.server）。`;
+    loading.textContent = `데이터를 불러오지 못했습니다: ${err.message}. 로컬 서버로 열었는지 확인하세요(예: web 폴더에서 python -m http.server 실행).`;
     loading.classList.add('err');
     console.error(err);
     return;
@@ -35,8 +35,8 @@ async function start() {
   const tData = performance.now();
   loading.remove();
   $('foot-note').textContent = m.mock
-    ? '演示假数据，数字不代表真实统计'
-    : `${m.year || 2025} 年统计数据为主（个别指标年份见来源）· 部分为估算或推算 · 边界来自 DataV.GeoAtlas，仅作数据可视化示意`;
+    ? '시연용 가짜 데이터이며 숫자는 실제 통계를 나타내지 않습니다'
+    : `${m.year || 2025}년 통계 위주(일부 지표의 연도는 출처 참조) · 일부는 추정 또는 추산 · 경계는 DataV.GeoAtlas에서 가져왔으며 데이터 시각화 참고용입니다`;
 
   const wrap = $('map-wrap');
   const map = new MapView(wrap, $('map'), m);
@@ -48,7 +48,7 @@ async function start() {
 
   // ------------------------------------------------ 视角
   const lensList = $('lens-list');
-  const lenses = m.lenses.length ? m.lenses : [{ id: 'terrain', name: '地形', field: 'terrain', scale: 'category', description: '地形' }];
+  const lenses = m.lenses.length ? m.lenses : [{ id: 'terrain', name: '지형', field: 'terrain', scale: 'category', description: '지형' }];
   let hud = null;
   const setLens = (id) => {
     const lens = lenses.find((l) => l.id === id) || lenses[0];
@@ -120,7 +120,7 @@ async function start() {
   const wonderState = { type: '', selected: null };
   const showWonders = (w = null) => {
     if (w) wonderState.selected = w;
-    openPanel('wonders', '奇观');
+    openPanel('wonders', '명소');
     renderWonderPanel(pBody, m, wonderState, { onPick: (x) => showWonders(x) });
     map.setSelectedWonder(wonderState.selected); map.setSelected(null);
     if (w) flyWonder(w);
@@ -129,7 +129,7 @@ async function start() {
   let advisors = null;
   const showAdvisors = () => {
     advisors ||= computeAdvisors(m);
-    openPanel('advisors', '顾问');
+    openPanel('advisors', '고문');
     renderAdvisorPanel(pBody, advisors, {
       onCity: (c) => { map.setHighlight([c.adcode]); flyCity(c); },
       onProv: flyProv,
@@ -140,7 +140,7 @@ async function start() {
   let explorer = null;
   const showExplorer = () => {
     explorer ||= new Explorer(m, { onPick: (c) => { map.setHighlight([c.adcode]); flyCity(c, 1.1); } });
-    openPanel('explorer', '探索器');
+    openPanel('explorer', '탐색기');
     explorer.render(pBody);
   };
 

@@ -2,152 +2,146 @@
 
 <div align="center">
 
-<a href="https://ai798lab.com/jiuzhou/"><img src="docs/images/hero.jpg" alt="九州图鉴：把国内公开统计数据铺进一张策略游戏地图，下方是地形视角、长三角 GDP 金币和深圳特色城区三张真实截图" width="100%"></a>
+<a href="https://github.com/ai798-Lab/jiuzhou-atlas"><img src="docs/images/hero.jpg" alt="구주도감 원작 대표 이미지" width="100%"></a>
 
-<h1>九州图鉴</h1>
-<h3>把国内公开统计数据铺进一张策略游戏地图</h3>
+<h1>구주도감 (九州圖鑑) 한글화</h1>
+<h3>중국 공개 통계 데이터를 한 장의 전략 게임 지도에 펼친 웹 게임</h3>
 
-<p>全国 20,997 个 25 公里六边形格子、21 个视角、369 个地级统计单元。<br>打开网页就能玩，代码和清洗好的数据都开源，欢迎拿去二创。</p>
+<p>전국 20,997개의 25km 육각형 격자, 21개 시각, 369개 지급 통계 단위.<br>웹에서 바로 즐길 수 있고 코드와 정제된 데이터가 모두 공개되어 있습니다.</p>
 
-<p><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
+<p><strong>한국어</strong> · <a href="README.en.md">English</a> · <a href="README.zh.md">简体中文(원문)</a></p>
 
-<p><a href="https://ai798lab.com/jiuzhou/"><strong>在线体验（ai798 Lab 官网）</strong></a> · <a href="https://ai798-lab.github.io/jiuzhou-atlas/">备用地址（GitHub Pages）</a> · <a href="https://ai798lab.com/jiuzhou/trailer/">网页版预告片</a> · <a href="#效果与图册">图册</a> · <a href="docs/数据校对报告.md">数据校对报告</a> · <a href="https://github.com/ai798-Lab/jiuzhou-atlas/issues/new/choose">反馈问题</a></p>
+<p><a href="https://sigco3111.github.io/jiuzhou-atlas-ko/"><strong>온라인 체험</strong></a> · <a href="https://github.com/ai798-Lab/jiuzhou-atlas"><strong>원작 저장소(ai798-Lab/jiuzhou-atlas)</strong></a> · <a href="#스크린샷">스크린샷</a></p>
 
-[![发布到 GitHub Pages](https://github.com/ai798-Lab/jiuzhou-atlas/actions/workflows/pages.yml/badge.svg)](https://github.com/ai798-Lab/jiuzhou-atlas/actions/workflows/pages.yml)
-[![代码许可 MIT](https://img.shields.io/badge/%E4%BB%A3%E7%A0%81%E8%AE%B8%E5%8F%AF-MIT-c9a45c)](LICENSE)
-[![纯静态网页](https://img.shields.io/badge/%E7%BD%91%E9%A1%B5-%E7%BA%AF%E9%9D%99%E6%80%81%EF%BC%8C%E6%97%A0%E9%9C%80%E5%AE%89%E8%A3%85-3b3324)](#本地运行)
-[![数据年份 2025](https://img.shields.io/badge/%E7%BB%9F%E8%AE%A1%E6%95%B0%E6%8D%AE-2025%20%E5%B9%B4-3b3324)](data/sources/)
+[![코드 라이선스 MIT](https://img.shields.io/badge/%EC%BD%94%EB%93%9C%20%EB%9D%BC%EC%9D%B4%EC%84%A0%EC%8A%A4-MIT-c9a45c)](LICENSE)
+[![순수 정적 웹](https://img.shields.io/badge/%EC%9B%B9-%EC%88%9C%EC%88%98%20%EC%A0%95%EC%A0%81-3b3324)](#로컬-실행)
+[![통계 2025년](https://img.shields.io/badge/%ED%86%B5%EA%B3%84-2025%EB%85%84-3b3324)](data/sources/)
 
 </div>
 
-## 30 秒预告片
+> 이 저장소는 [ai798 Lab](https://github.com/ai798-Lab)의 [구주도감(jiuzhou-atlas)](https://github.com/ai798-Lab/jiuzhou-atlas)을 한국어로 옮긴 포크입니다. 원작의 코드는 MIT 라이선스이며, 원작자와 저작권 표기를 그대로 유지합니다. 한글화는 비공식 작업이며 원작자의 승인을 받은 것이 아닙니다.
 
-https://github.com/user-attachments/assets/a5dbbdcb-c8e6-4269-a9a7-744e920bf311
+## 목차
 
-<sub>预告片有配乐，点开后记得开声音。网页版预告片（可拖进度、`?t=秒数` 跳到指定时刻）：<a href="https://ai798lab.com/jiuzhou/trailer/">官网</a> · <a href="https://ai798-lab.github.io/jiuzhou-atlas/trailer/">备用地址</a>。</sub>
+- [무엇을 할 수 있나요](#무엇을-할-수-있나요)
+- [스크린샷](#스크린샷)
+- [한글화 내용](#한글화-내용)
+- [로컬 실행](#로컬-실행)
+- [기술 정보](#기술-정보)
+- [저장소 구성](#저장소-구성)
+- [데이터 다시 만들기](#데이터-다시-만들기)
+- [데이터, 소재, 라이선스](#데이터-소재-라이선스)
+- [지도에 대해](#지도에-대해)
 
-<details>
-<summary>目录</summary>
+## 무엇을 할 수 있나요
 
-- [能拿它干什么](#能拿它干什么)
-- [效果与图册](#效果与图册)
-- [本地运行](#本地运行)
-- [仓库里有什么](#仓库里有什么)
-- [重新生成数据](#重新生成数据)
-- [一起二创和共建](#一起二创和共建)
-- [数据、素材与许可](#数据素材与许可)
-- [关于地图](#关于地图)
-- [更新记录](#更新记录)
+- **전략 게임처럼 국가 현황 보기**: 지형, 인구 밀도, GDP 밀도, 1인당 GDP, 3차 산업 비중, 도시화율, 소득, 대학, 교통, 에너지, 명소, 도시군, 특색 지구 등 21개 시각을 왼쪽 메뉴에서 한 번에 전환합니다.
+- **도시를 눌러 패널 보기**: 인구, GDP, 산업 구조, 대학, 특색 지구를 볼 수 있고 출처는 자료 설명에서 확인합니다. 자료가 없는 도시는 '결측'으로 표시하며 억지로 채우지 않습니다.
+- **고문과 탐색기**: 9명의 고문이 경제, 인구, 과학·교육 등 분야별 순위와 볼거리를 알려 주고, 탐색기는 임의의 지표로 순위를 매기거나 두 지표로 산점도를 그립니다.
+- **교재와 소재로**: 지리·역사 수업이나 콘텐츠 제작에 스크린샷과 화면 녹화를 쓸 수 있습니다. 전국 지도는 [지도에 대해](#지도에-대해)를 먼저 읽어 주세요.
+- **2차 창작**: 순수 JS와 Canvas 2D로 만들어 빌드 단계가 없습니다. 데이터를 바꾸려면 `docs/数据契约.md`를, 시각을 추가하려면 설정 하나만 고치면 됩니다.
 
-</details>
+원작은 안드레이 카파시(Andrej Karpathy)의 USA Civ에서 영감을 받아 ai798 Lab이 Claude Code로 만들었습니다.
 
-## 能拿它干什么
+## 스크린샷
 
-- **像玩策略游戏一样看国情**：地形、人口密度、GDP 密度、人均 GDP、三次产业、城镇化、收入、高校、交通、能源、奇观、城市群、特色城区，一共 21 个视角，左侧点一下就切换。
-- **点城市看面板**：人口、GDP、产业结构、高校、特色城区，数据说明里能查到来源；缺数据的城市直接写“缺”，不硬凑。
-- **问顾问、开探索器**：9 位顾问按经济、人口、科教等方向给出排行和看点；探索器能按任意指标排行，或者拿两个指标画散点图。
-- **当素材、当课件**：地理课、历史课、做内容都能直接用截图和录屏，全国图请先看[关于地图](#关于地图)。
-- **拿去二创**：网页是原生 JS 加 Canvas 2D，没有构建步骤；换数据看 `docs/数据契约.md`，加一个视角就是改一份配置；想用自己的模型重跑一遍，看 `docs/提示词摘要.md` 和 `docs/prompts/`。
+아래는 한글화된 배포본을 실제로 실행해 캡처한 화면입니다(1500×757).
 
-灵感来自卡帕西（Andrej Karpathy）的 USA Civ。这一版由 ai798 Lab 用 Claude Code（Opus 5.5，开多代理编排）做成：从开工到收工 3 小时 51 分钟，4 轮编排共 27 个代理，代码约 1.19 万行。第二版换上游戏风格的主视觉和界面，并请 Codex 交叉核对，改正 26 处数据问题，详见[数据校对报告](docs/数据校对报告.md)。
-
-## 效果与图册
-
-[![九州图鉴开场页：鎏金标题字、山河与六边形田野](docs/images/gallery/01-intro.jpg)](docs/images/gallery/01-intro.jpg)
-
-下面每张都是网页的真实截图（1600×900），点图看原图。
-
-<details>
-<summary>展开 8 张截图</summary>
+![표지: 구주도감 한국어 진입 화면](docs/screenshots/01-cover.png)
+**표지**: 금빛 제목 아래 한국어 소개와 '지도 들어가기' 버튼.
 
 | | |
 |---|---|
-| [![地形视角：全国六边形地形图](docs/images/gallery/02-terrain.jpg)](docs/images/gallery/02-terrain.jpg)<br>**地形**：平原、山地、荒漠、森林、冰雪一眼分开 | [![GDP 密度视角：东部亮、西部暗](docs/images/gallery/03-gdp-density.jpg)](docs/images/gallery/03-gdp-density.jpg)<br>**GDP 密度**：按格子分摊后的经济密度 |
-| [![长三角近景：每个城市挂着 GDP 金币名牌](docs/images/gallery/04-yangtze-delta.jpg)](docs/images/gallery/04-yangtze-delta.jpg)<br>**长三角近景**：放大后城市挂上 GDP 金币名牌 | [![深圳城市面板：人口、GDP、产业结构与特色城区](docs/images/gallery/05-city-panel.jpg)](docs/images/gallery/05-city-panel.jpg)<br>**城市面板**：深圳的指标、产业结构和特色城区 |
-| [![顾问面板：经济顾问和人口顾问的排行](docs/images/gallery/06-advisors.jpg)](docs/images/gallery/06-advisors.jpg)<br>**顾问**：9 个方向的排行和看点 | [![探索器：地级单元 GDP 排行和双指标散点图](docs/images/gallery/07-explorer.jpg)](docs/images/gallery/07-explorer.jpg)<br>**探索器**：任意指标排行和散点图 |
-| [![奇观视角：世界遗产、超级工程、国家公园和 5A 景区](docs/images/gallery/08-wonders.jpg)](docs/images/gallery/08-wonders.jpg)<br>**奇观**：世界遗产、超级工程、国家公园、5A 景区共 122 处 | [![预告片画面：六边形山地与森林纹理，右下角常驻南海诸岛小图](docs/images/gallery/09-trailer.jpg)](docs/images/gallery/09-trailer.jpg)<br>**预告片**：30 秒，由网页同一套数据实时渲染 |
+| ![도시 패널: 선전](docs/screenshots/02-city-panel.png)<br>**도시 패널**: 선전의 인구, GDP, 산업 구조, 특색 지구 | ![고문 패널](docs/screenshots/03-advisors.png)<br>**고문**: 경제, 인구 등 분야별 순위 |
+| ![탐색기](docs/screenshots/04-explorer.png)<br>**탐색기**: 지급 단위 순위표와 2지표 산점도 | ![명소 패널](docs/screenshots/05-wonders.png)<br>**명소**: 세계유산, 국립공원, 초대형 공정 등 122곳 |
 
-</details>
+원작 저장소에는 지형, GDP 밀도, 장강삼각주 확대, 명소 시각 등 더 많은 원본 이미지가 있습니다(중국어 화면, 원작 자료): [원작 README](https://github.com/ai798-Lab/jiuzhou-atlas#效果与图册).
 
-## 本地运行
+## 한글화 내용
 
-网页是纯静态的，不需要安装任何依赖：
+- **UI 문자열 전체**: 상단 메뉴, 시각 이름, 범례, 툴팁, 패널, 고문 문구, 탐색기, 자료 출처 대화상자, 로딩·오류 메시지를 한국어로 바꿨습니다. 문서 언어(`lang`)도 `ko`입니다.
+- **지명**: 성·자치구·직할시 34곳, 지급 단위 370곳(타이완성 포함), 명소 122곳, 강 이름, 남중국해 제도, 도시군, 에너지 시설 이름을 한국어로 옮겼습니다. 현대 중국 지명은 중국어 발음 표기를 따랐고, 발음이 같은 지명은 한자를 괄호로 덧붙였습니다. 예: 창저우(常州)와 창저우(沧州).
+- **시각 설명**: 21개 시각의 설명과 기준, 출처 문구를 한국어로 옮겼습니다.
+- **글꼴**: 원작의 명조체 부분 집합에는 한글이 없어서 Noto Serif KR과 Noto Sans KR(Google Fonts)을 추가했습니다.
+- **그대로 둔 것**: 도시별 근거·출처 문장, 통계공보 이름, 출처 표의 기관명과 같이 중국어 원문이 정확성에 중요한 자료와 30초 예고편 페이지(`web/trailer/`)는 원문을 유지했습니다. 이미지와 영상 속 글자도 원본 그대로입니다. 한글화 범위 밖이므로 일부 화면에 중국어 원문이 섞여 보일 수 있습니다.
+
+원본 중국어 README는 `README.zh.md`, 영어 번역은 `README.en.md`에 보존했습니다.
+
+## 로컬 실행
+
+웹은 순수 정적 파일이라 설치할 것이 없습니다.
 
 ```bash
 cd web && python3 -m http.server 8000
 ```
 
-然后打开 http://localhost:8000 ，预告片在 http://localhost:8000/trailer/ 。直接双击 `index.html` 打不开，浏览器不允许本地网页读取数据文件。
+그다음 http://localhost:8000 을 엽니다. `index.html`을 더블클릭하면 브라우저가 로컬 파일에서 데이터를 읽지 못하므로 열리지 않습니다. 주소 끝에 `#map`을 붙이면 소개 화면을 건너뜁니다.
 
-## 仓库里有什么
+## 기술 정보
 
-| 目录 | 内容 |
+| 항목 | 내용 |
 |---|---|
-| `web/` | 网页本体（原生 JS + Canvas 2D），`web/data/` 是构建好的格子数据，约 2.3MB |
-| `web/assets/` | 开场主视觉、循环视频、logo、字体子集和背景音乐 |
-| `web/trailer/` | 30 秒预告片，`?t=秒数` 跳到指定时刻；`export.py` 逐帧导出视频 |
-| `scripts/` | 数据下载、清洗、网格化和核验脚本（Python） |
-| `data/clean/` | 整理好的经济、设施、奇观表格 |
-| `data/sources/` | 每个数据集的来源、年份、口径登记 |
-| `data/grid_report.md` | 网格化的 21 道门禁检查结果 |
-| `docs/数据契约.md` | 网页读取的数据格式说明，二创换数据时看这个 |
-| `docs/数据校对报告.md` | 第二版的数据校对：改了什么、口径局限、还没修的问题 |
-| `docs/提示词摘要.md` | 4 轮多代理编排每轮让 Claude Code 干了什么，想复刻或换模型重跑先读这个 |
-| `docs/prompts/` | 4 轮编排脚本原文（已脱敏），给 Claude Code 看的，不是项目运行代码 |
-| `docs/实测日志.md` | 开工到收工的逐轮记录：用时、代理数、核验员抓到的错 |
-| `docs/数据下载清单.md` | 每份原始数据从哪里下载 |
+| 언어/렌더링 | 순수 JavaScript(ES 모듈) + Canvas 2D, 빌드 도구 없음 |
+| 지도 | 25km 육각형 격자(포인티 방향) 20,997칸, 알베르스 등적 원뿔 투영, 타일 단위로 나눠 그림 |
+| 데이터 | `web/data/*.json`(격자, 도시, 성, 명소, 시각, 에너지 표시, 레이어), 격자는 열 단위 압축 형식, 약 2.3MB |
+| 시각 시스템 | `lenses.json`의 설정과 `lenses.js`의 색상·범례 빌더로 구성, 시각 하나를 추가하는 일은 설정 하나를 추가하는 일 |
+| 소리 | 배경음악은 mp3, 효과음은 Web Audio로 실시간 합성 |
+| 배포 | `web/` 폴더를 GitHub Pages로 배포(`.github/workflows/pages.yml`) |
+| 한글화 방식 | UI 문자열과 데이터 이름을 한국어로 직접 치환, 데이터 키(`district_type` 등)도 한국어 값으로 통일 |
 
-## 重新生成数据
+주요 파일:
+
+- `web/js/main.js`: 진입점, 시각·패널·지도 상호작용 조립
+- `web/js/map.js`: Canvas 지도 렌더링, 라벨 배치, 아이콘
+- `web/js/ui.js`: 도시·명소 패널, 범례, 툴팁, 검색, 자료 출처 대화상자
+- `web/js/lenses.js`: 시각별 색상·범례 계산
+- `web/js/advisors.js`, `web/js/explorer.js`: 고문과 탐색기
+- `web/js/config.js`: 제목, 지형·시설 이름, 지표 이름, 색상
+
+## 저장소 구성
+
+| 디렉터리 | 내용 |
+|---|---|
+| `web/` | 웹 본체. `web/data/`는 빌드된 격자 데이터 |
+| `web/assets/` | 시작 화면 비주얼, 루프 영상, 로고, 글꼴 부분 집합, 배경음악 |
+| `web/trailer/` | 30초 예고편(원문 유지) |
+| `scripts/` | 데이터 다운로드, 정제, 격자화, 검증 스크립트(Python) |
+| `data/clean/` | 정리된 경제, 시설, 명소 표 |
+| `data/sources/` | 데이터셋별 출처, 연도, 기준 등록 |
+| `docs/` | 데이터 계약, 데이터 검수 보고서, 프롬프트 요약 등 원작 문서(중국어) |
+| `docs/screenshots/` | 한글화 배포본 스크린샷 |
+
+## 데이터 다시 만들기
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
-边界、高程、地表覆盖等原始数据（约 4.2GB）不放在仓库里，脚本会从原始来源下载。脚本文件名按模块分前缀：`geo_` 地理、`econ_` 人口经济、`facilities_` 设施、`wonders_` 奇观、`grid_` 网格化；入口是 `scripts/build_grid.py`，核验是 `scripts/_verify_grid.py`。脚本都用 `python -I` 运行。
+경계, 고도, 토지 피복 등 원본 데이터(약 4.2GB)는 저장소에 없고 스크립트가 원출처에서 내려받습니다. 진입점은 `scripts/build_grid.py`, 검증은 `scripts/_verify_grid.py`입니다. 이 스크립트들은 한글화하지 않은 원작 그대로이며, 다시 생성하면 `web/data/`의 한국어 이름이 중국어 원문으로 되돌아갑니다.
 
-## 一起二创和共建
+## 데이터, 소재, 라이선스
 
-现在的九州图鉴离一个真正好玩的策略游戏还差得远，数据里也一定还有没查出来的错。想一起往上加的方向：
+- 코드: [MIT 라이선스](LICENSE) (Copyright (c) 2026 ai798 Lab). 한글화 변경분도 같은 조건으로 공개합니다.
+- 데이터는 출처별 라이선스를 따르며, 자세한 등록은 `data/sources/`에 있습니다.
+  - 인구, GDP: 국가통계국 및 각 성·시 통계공보
+  - 경계: DataV.GeoAtlas(자료는 가오더 오픈 플랫폼)
+  - 고도: CGIAR-CSI SRTM, **비상업적 이용만 허용**. 웹에는 격자로 집계한 수치만 담았습니다.
+  - 토지 피복: GLAD, 하천·호수: Natural Earth
+  - 시설, 명소: 민항국, 교통운수부, 교육부, 문화관광부, UNESCO, 기업 공식 사이트 등의 공개 명단
+- 글꼴: 원작은 Source Han Serif(SIL OFL 1.1) 부분 집합을 쓰고, 한글화에서 Noto Sans KR, Noto Serif KR(SIL OFL 1.1)을 Google Fonts에서 불러옵니다.
+- 대표 이미지, 제목 글자, 시작 영상, 배경음악은 원작자가 즉몽(Jimeng)으로 생성한 것이며 원작 프로젝트의 소개용입니다. **상업적으로 쓰려면 생성 플랫폼의 약관과 원작자 허락을 직접 확인하세요.** 이 포크의 한글화 작업에는 원작자의 별도 허락이 없습니다. 원작자가 삭제나 비공개를 요청하면 따릅니다.
+- 알려진 공백: 일부 도시는 상주인구나 GDP가 없어 패널에 '결측'으로 표시되고, 격자에서는 성 내 잔차로 추정합니다. 5A 관광지 121곳은 구·현 중심에 놓입니다. 전체 목록은 `docs/数据校对报告.md`(중국어)에 있습니다.
 
-- **换个朝代**：换成某个朝代的州郡、都城、人口和商路（历史地图同样要守地图规矩，边界资料要有出处）
-- **做你自己的城市和省份**：格子缩到 5 公里，数据换成区县一级
-- **给奇观补图**：插画、可交互、3D 模型都行
-- **加维度**：只要有公开数据和出处，加一个视角就是改一份配置
-- **往真游戏走**：回合、资源、建造
-- **教学**：老师可以直接拿去当地理、历史课的素材
+## 지도에 대해
 
-发现数据有误，请用 [数据有误](https://github.com/ai798-Lab/jiuzhou-atlas/issues/new?template=data-error.yml) 模板提 Issue，附上官方来源链接；网页坏了用 [网页问题](https://github.com/ai798-Lab/jiuzhou-atlas/issues/new?template=bug.yml)；有二创想法用 [想法与二创](https://github.com/ai798-Lab/jiuzhou-atlas/issues/new?template=idea.yml)。改好了直接提 PR，流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。网页底部也有“反馈问题 · 参与共建”入口。
+이 프로젝트의 경계는 데이터 시각화 참고용이며 **표준 지도가 아니고** 심도 번호(审图号)가 없습니다. 남중국해 제도 소형 지도는 항상 표시되고, 타이완성·홍콩·마카오는 성급 단위로 다룹니다. 2차 창작 후 전국 지도를 공개하려면 중국 자연자원부의 표준 지도나 톈디투(天地图) 등 심도 번호가 있는 지도를 쓰고 관련 규정에 따라 심의를 받아야 합니다.
 
-## 数据、素材与许可
+## 원작 업데이트 기록(요약)
 
-- 代码：[MIT 许可](LICENSE)。
-- 数据按各来源的许可使用，详细登记见 `data/sources/`：
-  - 人口、GDP：国家统计局及各省市统计公报。
-  - 边界：DataV.GeoAtlas（数据来自高德开放平台）。
-  - 高程：CGIAR-CSI SRTM，**仅限非商业使用**；网页里只放汇总到格子的数值。
-  - 地表覆盖：GLAD；河流湖泊：Natural Earth。
-  - 设施、奇观：民航局、交通运输部、教育部、文旅部、UNESCO、企业官网等公开名单。
-- 字体：界面与预告片用思源宋体（Source Han Serif，SIL Open Font License 1.1）的子集；`web/trailer/make_font.py` 可按新文字重新生成。
-- 主视觉、标题字、开场循环视频和配乐（`web/assets/audio/bgm.mp3`、`web/trailer/trailer_audio.mp3`）由即梦生成，用于本项目展示；二创如需商用，请自行确认生成平台的使用条款。界面音效由 Web Audio 现场合成，不含音频素材。
-- README 首图、分享预览图的排版源在 `docs/images/src/`，截图来自网页真实运行画面。
-- 已知缺口：部分城市缺常住人口或 GDP，城市面板标“缺”，格子里按省内残差估算；121 个 5A 景区落在区县中心。完整清单见 `docs/数据校对报告.md`。
+- 2026-11-30 데이터 수정: 관디 수력 중복 등록을 한 번만 계산, 교통 시각 공항 목록의 기준 명시
+- 2026-11-30 저장소 첫 화면 정비: 대표 이미지, 예고편, 스크린샷 도감, 영어 README
+- 2026-11-29 3판: 국풍 배경음악과 효과음, 음악 켜기/끄기 스위치
+- 2026-11-29 2판: 시작 화면 비주얼, 게임풍 UI, 데이터 검수로 26곳 수정
+- 2026-11-28 첫 공개 버전
 
-## 关于地图
-
-本项目的边界只作数据可视化示意，**不是标准地图**，没有审图号。南海诸岛小图常驻，台湾省、香港、澳门作为省级单元。你二创后如果要公开发布全国地图，请改用自然资源部标准地图或天地图等带审图号的底图，并按规定送审。
-
-## 更新记录
-
-- 2026-11-30 数据修正：官地水电站重复登记只计一次（凉山 40,712MW，全国大电站合计 1,306.5GW）；交通视角写明机场名单为民航局 2025 年口径、按名称城市归属。
-- 2026-11-30 仓库首页装修：首图、可直接播放的预告片、真实截图图册、英文 README、反馈表单。
-- 2026-11-29 第三版：恢宏国风配乐（网页背景音乐循环、预告片配乐与音效），网页按钮、面板、视角切换音效；顶栏和开场页加“音乐音效”开关，默认开启，选择会被记住。
-- 2026-11-29 第二版：开场主视觉与循环动态、游戏风格界面（鎏金 logo、思源宋体、微动效）、GitHub 与反馈入口、预告片 v3；数据校对改正 26 处（高校改为教育部普通高校 2,952 所、能源口径说明、大连年份、悬停显示邻市数字等）。
-- 2026-11-28 首个公开版本。
-
----
-
-<div align="center">
-
-ai798 Lab 出品 · [回到顶部 ↑](#readme-top)
-
-</div>
+<p align="right"><a href="#readme-top">맨 위로</a></p>

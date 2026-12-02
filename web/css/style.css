@@ -14,7 +14,7 @@
   --radius: 8px;
   --lens-w: 188px;
   --panel-w: 372px;
-  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 var(--font); overflow: hidden; }
@@ -302,7 +302,7 @@ dialog[open] { display: flex; flex-direction: column; }
 @font-face { font-family: "JZ Serif"; src: url("../assets/intro/jz-serif.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .intro { position: fixed; inset: 0; z-index: 200; overflow: hidden; background: #120c06; color: #f3e2bd;
-  font-family: "JZ Serif", "Source Han Serif SC", "Noto Serif SC", "Songti SC", serif; transition: opacity .6s ease, visibility .6s; }
+  font-family: "JZ Serif", "Source Han Serif SC", "Noto Serif KR", "Noto Serif SC", "Songti SC", serif; transition: opacity .6s ease, visibility .6s; }
 .intro.is-out { opacity: 0; visibility: hidden; pointer-events: none; }
 .intro-bg, .intro-bg img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .intro-bg img { object-fit: cover; object-position: 50% 0; animation: intro-drift 24s ease-out both; }

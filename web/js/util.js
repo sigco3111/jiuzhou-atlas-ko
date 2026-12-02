@@ -32,24 +32,24 @@ export function svgEl(tag, attrs = {}) {
 export const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 
 export function fmtNum(v, digits = 0) {
-  if (!isNum(v)) return '缺';
+  if (!isNum(v)) return '결측';
   return v.toLocaleString('zh-CN', { maximumFractionDigits: digits, minimumFractionDigits: 0 });
 }
 
 /** 顾问等列表用的统一格式：百分比固定保留 1 位小数；其余数字取整并加千分位（小于 100 的非整数保留 1 位） */
 export function fmtPct(v) {
-  if (!isNum(v)) return '缺';
+  if (!isNum(v)) return '결측';
   return `${v.toLocaleString('zh-CN', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
 }
 export function fmtStat(v, unit = '') {
-  if (!isNum(v)) return '缺';
+  if (!isNum(v)) return '결측';
   if (unit === '%') return fmtPct(v);
   const s = Number.isInteger(v) || Math.abs(v) >= 100 ? fmtNum(Math.round(v), 0) : v.toLocaleString('zh-CN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   return unit ? `${s} ${unit}` : s;
 }
 
 export function fmtSmart(v) {
-  if (!isNum(v)) return '缺';
+  if (!isNum(v)) return '결측';
   const a = Math.abs(v);
   if (a >= 1000) return fmtNum(v, 0);
   if (a >= 100) return fmtNum(v, 1);
@@ -58,19 +58,19 @@ export function fmtSmart(v) {
 }
 
 export function fmtPop(wan) {
-  if (!isNum(wan)) return '缺';
-  if (wan >= 1) return `${fmtSmart(wan)} 万人`;
-  return `${fmtNum(wan * 10000, 0)} 人`;
+  if (!isNum(wan)) return '결측';
+  if (wan >= 1) return `${fmtSmart(wan)} 만 명`;
+  return `${fmtNum(wan * 10000, 0)} 명`;
 }
 
 export function fmtGdp(yi) {
-  if (!isNum(yi)) return '缺';
-  if (yi >= 1) return `${fmtSmart(yi)} 亿元`;
-  return `${fmtNum(yi * 10000, 0)} 万元`;
+  if (!isNum(yi)) return '결측';
+  if (yi >= 1) return `${fmtSmart(yi)} 억 위안`;
+  return `${fmtNum(yi * 10000, 0)} 만 위안`;
 }
 
 export function fmtValue(v, unit) {
-  if (!isNum(v)) return '缺';
+  if (!isNum(v)) return '결측';
   if (unit === '%') return `${fmtNum(v, 1)}%`;
   return unit ? `${fmtSmart(v)} ${unit}` : fmtSmart(v);
 }
@@ -155,12 +155,12 @@ export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 /** 图例用的短数字：1.2万、3亿；百分比带 % */
 export function fmtCompact(v, unit = '') {
-  if (!isNum(v)) return '缺';
+  if (!isNum(v)) return '결측';
   const a = Math.abs(v);
   let s;
-  if (a >= 1e8) s = `${+(v / 1e8).toPrecision(3)}亿`;
-  else if (a >= 1e4) s = `${+(v / 1e4).toPrecision(3)}万`;
-  else if (a >= 1000) s = `${+(v / 1000).toPrecision(3)}千`;
+  if (a >= 1e8) s = `${+(v / 1e8).toPrecision(3)}억`;
+  else if (a >= 1e4) s = `${+(v / 1e4).toPrecision(3)}만`;
+  else if (a >= 1000) s = `${+(v / 1000).toPrecision(3)}천`;
   else s = `${+v.toPrecision(3)}`;
   return unit === '%' ? `${s}%` : s;
 }
@@ -176,7 +176,7 @@ export function derivedFields(obj) {
 
 /** 占比类指标：公布值四舍五入为 0 时写“<0.05%”（例如香港第一产业），不写成 0% */
 export function fmtShare(v) {
-  if (!isNum(v)) return '缺';
+  if (!isNum(v)) return '결측';
   if (v === 0) return '<0.05%';
   return `${fmtNum(v, 1)}%`;
 }

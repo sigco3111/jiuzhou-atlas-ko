@@ -5,7 +5,7 @@
   --line: #3b2c1a; --line-2: #6a4f2a; --text: #f0e4c8; --muted: #a8967a;
   --accent: #ffd88a; --gold: #e2b440;
   --g-hi: #fff0c2; --g-1: #f0cc78; --g-2: #c99a45; --g-3: #8a6127; --g-dk: #3a2410;
-  --serif: "JZ Serif UI", "JZ Serif", "Source Han Serif SC", "Noto Serif SC", "Songti SC", serif;
+  --serif: "JZ Serif UI", "JZ Serif", "Source Han Serif SC", "Noto Serif KR", "Noto Serif SC", "Songti SC", serif;
   --gold-line: linear-gradient(90deg, transparent, var(--g-2) 12%, var(--g-1) 50%, var(--g-2) 88%, transparent);
   --panel-bg: linear-gradient(180deg, rgba(38,27,15,.97), rgba(20,14,8,.97));
   --hexcut: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
