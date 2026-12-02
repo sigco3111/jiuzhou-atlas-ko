@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>구주도감(九州圖鑑)</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/theme-game.css">
+</head>
+<body>
+  <section class="intro" id="intro" aria-labelledby="intro-name">
+    <picture class="intro-bg">
+      <source media="(max-aspect-ratio: 6/5)" srcset="./assets/intro/kv_portrait.webp" type="image/webp">
+      <source media="(max-aspect-ratio: 6/5)" srcset="./assets/intro/kv_portrait.jpg">
+      <source srcset="./assets/intro/kv_1600.webp 1600w, ./assets/intro/kv_2560.webp 2560w" sizes="100vw" type="image/webp">
+      <img src="./assets/intro/kv_2560.jpg" alt="구주도감 메인 비주얼: 금빛 제목 글자가 강과 고성, 육각형 땅 위에 떠 있다" decoding="async" fetchpriority="high">
+    </picture>
+    <video class="intro-video" id="intro-video" muted loop playsinline preload="none" aria-hidden="true"
+           data-land="./assets/intro/kv_loop.mp4" data-port="./assets/intro/kv_loop_portrait.mp4"></video>
+    <button type="button" class="intro-sound sound-toggle" aria-pressed="true" aria-label="음악과 효과음 끄기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/><path class="mute" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg><span>음악</span></button>
+    <div class="intro-mark" aria-hidden="true">
+      <img class="intro-title" src="./assets/intro/title.webp" alt="">
+      <div class="intro-rule"><span></span><i></i><span></span></div>
+      <div class="intro-en">JIUZHOU&ensp;ATLAS</div>
+    </div>
+    <div class="intro-panel">
+      <p class="intro-name" id="intro-name"><span class="sr-only">구주도감: </span>실제 데이터로 만든 중국 전략 게임 지도</p>
+      <p class="intro-stats">21개 시각<b>·</b>지도 통계 단위 369개<b>·</b>육각형 격자 20,997개</p>
+      <button type="button" class="intro-enter" id="intro-enter">지도 들어가기</button>
+      <p class="intro-links">
+        <a href="https://github.com/ai798-Lab/jiuzhou-atlas" target="_blank" rel="noopener">오픈소스 저장소</a><b>·</b><a href="https://github.com/ai798-Lab/jiuzhou-atlas/issues" target="_blank" rel="noopener">함께 만들기</a><b>·</b><span>경계는 데이터 시각화 참고용</span><b>·</b><span>ai798 Lab</span>
+      </p>
+    </div>
+  </section>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1 id="app-title">구주도감</h1>
+        <p id="app-subtitle"></p>
+      </div>
+      <div class="search" role="search">
+        <input id="search" type="search" placeholder="도시, 성, 명소 검색" autocomplete="off" aria-label="도시, 성, 명소 검색"
+               role="combobox" aria-expanded="false" aria-controls="search-list">
+        <ul id="search-list" class="search-list" role="listbox" hidden></ul>
+      </div>
+      <nav class="tools" aria-label="기능">
+        <button type="button" class="btn" data-panel="wonders">명소</button>
+        <button type="button" class="btn" data-panel="advisors">고문</button>
+        <button type="button" class="btn" data-panel="explorer">탐색기</button>
+        <button type="button" class="btn icon sound-toggle" aria-pressed="true" aria-label="음악과 효과음 끄기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/><path class="mute" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg></button>
+        <a class="btn btn-gh" href="https://github.com/ai798-Lab/jiuzhou-atlas" target="_blank" rel="noopener" aria-label="GitHub 오픈소스 저장소(새 창)" title="오픈소스 저장소: ai798-Lab/jiuzhou-atlas">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </nav>
+    </header>
+
+    <div class="resbar" id="resbar" role="toolbar" aria-label="국가 현황 막대: 항목을 누르면 해당 시각으로 전환"></div>
+
+    <main class="main" id="main">
+      <aside class="lens-bar" aria-label="시각">
+        <div class="lens-title">시각</div>
+        <div class="lens-list" id="lens-list" role="radiogroup" aria-label="시각 선택"></div>
+      </aside>
+
+      <section class="map-wrap" id="map-wrap" aria-label="지도">
+        <canvas id="map" tabindex="0" aria-label="육각형 데이터 지도: 드래그로 이동, 휠 또는 두 손가락으로 확대·축소, 방향키로 이동, +/- 키로 확대·축소"></canvas>
+        <div class="zoom-ctl">
+          <button type="button" class="btn icon" id="zoom-in" aria-label="확대">＋</button>
+          <button type="button" class="btn icon" id="zoom-out" aria-label="축소">－</button>
+          <button type="button" class="btn icon" id="zoom-fit" aria-label="전체 지도로 되돌리기">⤢</button>
+        </div>
+        <div class="legend" id="legend" aria-live="polite"></div>
+        <div class="inset" id="inset" role="img" aria-label="남중국해 제도 소형 지도">
+          <canvas></canvas>
+        </div>
+        <div class="tooltip" id="tooltip" hidden></div>
+        <div class="loading" id="loading">데이터를 불러오는 중…</div>
+      </section>
+
+      <aside class="panel" id="panel" aria-label="상세 패널" hidden>
+        <div class="panel-head">
+          <div class="grab" aria-hidden="true"></div>
+          <h2 id="panel-title">상세</h2>
+          <button type="button" class="btn icon" id="panel-close" aria-label="패널 닫기">✕</button>
+        </div>
+        <div class="panel-body" id="panel-body"></div>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      <button type="button" class="link" id="open-sources">자료 출처 설명</button>
+      <span class="muted foot-note" id="foot-note">자료 기준과 연도는 출처 참조</span>
+      <a class="link foot-cta" href="https://github.com/ai798-Lab/jiuzhou-atlas/issues" target="_blank" rel="noopener">자료 오류를 찾으셨나요? 문제 제보 · 함께 만들기</a>
+    </footer>
+  </div>
+
+  <dialog id="sources-dialog" aria-labelledby="sources-title">
+    <div class="dlg-head">
+      <h2 id="sources-title">자료 출처</h2>
+      <button type="button" class="btn icon" id="sources-close" aria-label="닫기">✕</button>
+    </div>
+    <div class="dlg-body" id="sources-body"></div>
+  </dialog>
+
+  <script type="module" src="./js/fx.js"></script>
+  <script type="module" src="./js/audio.js"></script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

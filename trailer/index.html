@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>九州图鉴 · 预告片</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./jz-trailer-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* 预告片专用宋体子集（思源宋体 SemiBold，make_font.py 生成）；声明 100–900 全档，避免画布按粗体请求时合成假粗 */
+    @font-face { font-family: "JZ Trailer Serif"; src: url("./jz-trailer-serif.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    body { font-family: "JZ Trailer Serif", "Source Han Serif SC", "Songti SC", serif; color: #f0e4c8; }
+    /* 舞台固定 1920×1080，按容器较小边缩放，绝对定位居中（不放进 Grid 轨道） */
+    #stage-host { position: fixed; inset: 0 0 56px 0; }
+    body.export #stage-host { inset: 0; }
+    #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+             transform-origin: center center; transform: translate(-50%, -50%) scale(1); background: #000; }
+    #stage canvas { display: block; width: 1920px; height: 1080px; }
+    #ctl { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; display: flex; align-items: center; gap: 12px;
+           padding: 0 16px; background: linear-gradient(180deg, #2a1d10, #150f08 70%); border-top: 1px solid #8a6127; box-sizing: border-box; font-size: 14px; }
+    #ctl button { background: linear-gradient(180deg, #3a2814, #1b120a 60%, #24180c); color: #f0cc78; border: 1px solid #8a6127; border-radius: 0; padding: 6px 14px; font: inherit; cursor: pointer; }
+    #ctl input[type=range] { flex: 1; accent-color: #c99a45; }
+    #ctl .t { font-variant-numeric: tabular-nums; min-width: 92px; text-align: right; }
+    body.export #ctl { display: none; }
+    #loading { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #a8967a; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div id="stage-host"><div id="stage"><canvas id="cv" width="1920" height="1080" aria-label="九州图鉴预告片画面"></canvas></div></div>
+  <div id="ctl">
+    <button type="button" id="play">暂停</button>
+    <button type="button" id="restart">从头</button>
+    <button type="button" id="sound" aria-pressed="true">声音：开</button>
+    <input type="range" id="scrub" min="0" max="30" step="0.01" value="0" aria-label="时间轴">
+    <span class="t" id="time">0.00 / 30.00</span>
+  </div>
+  <div id="loading">正在载入数据…</div>
+  <script type="module" src="./trailer.js"></script>
+</body>
+</html>
